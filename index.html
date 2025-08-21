@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crew Weekly Timecard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="top">
+  <h1>Crew Weekly Timecard</h1>
+  <div class="muted small">Supabase: https://yerltnqhksoreidtvhyo.supabase.co</div>
+</header>
+
+<main class="wrap">
+  <!-- AUTH -->
+  <section class="card" id="authBox">
+    <h2>Sign In / Sign Up</h2>
+    <div class="row">
+      <label>Email <input type="email" id="email" placeholder="you@company.com" /></label>
+      <label>Password <input type="password" id="password" placeholder="min 6 chars" /></label>
+    </div>
+    <div class="row">
+      <button id="btnSignIn" class="btn primary">Sign In</button>
+      <button id="btnSignUp" class="btn ghost">Sign Up</button>
+      <button id="btnSignOut" class="btn danger">Sign Out</button>
+    </div>
+    <div id="authMsg" class="small muted"></div>
+    <div id="roleStatus" class="small muted"></div>
+    <div id="authError" class="error"></div>
+  </section>
+
+  <!-- TABS -->
+  <nav class="tabs">
+    <button id="tabEmployee" class="tab active">Employee</button>
+    <button id="tabManager" class="tab" style="display:none">Manager</button>
+  </nav>
+
+  <!-- EMPLOYEE -->
+  <section id="employee">
+    <div class="card">
+      <div class="row">
+        <label>Employee <input id="employeeName" placeholder="Your name" /></label>
+        <label>Week starting (Sunday) <input type="date" id="weekStart" /></label>
+      </div>
+      <div class="row">
+        <button id="btnAddDay" class="btn ghost">Add Week (7 days)</button>
+        <button id="btnSubmitWeek" class="btn primary">Submit Week to Database</button>
+        <button id="btnCSV" class="btn">Download CSV</button>
+      </div>
+    </div>
+
+    <div id="days"></div>
+
+    <section class="card totals">
+      <h3>Weekly Totals</h3>
+      <div class="row">
+        <div><b>Paid:</b> <span id="weeklyPaid">0:00</span></div>
+        <div><b>MA:</b> <span id="weeklyMA">0:00</span></div>
+        <div><b>Travel (between jobs + to shop):</b> <span id="weeklyTravel">0:00</span></div>
+      </div>
+      <div class="card">
+        <h3>Totals by Job (This Week)</h3>
+        <table class="table" id="jobTotalsTable">
+          <thead><tr><th>Job / Location</th><th>Total HH:MM</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <!-- MANAGER -->
+  <section id="manager" class="hidden">
+    <div class="card">
+      <h2>Manager — Review & Edit</h2>
+      <div class="row">
+        <label>Employee
+          <select id="mgrEmployee"><option value="">Choose employee…</option></select>
+        </label>
+        <label>Week starting (Sunday)
+          <select id="mgrWeek"><option value="">Choose week…</option></select>
+        </label>
+      </div>
+      <div class="row" id="mgrActions" style="display:none">
+        <button id="btnSaveWeek" class="btn ok">Save Changes</button>
+        <button id="btnRefresh" class="btn">Refresh</button>
+      </div>
+    </div>
+
+    <div id="managerDays" style="display:none"></div>
+
+    <section class="card totals" id="mgrTotals" style="display:none">
+      <h3>Weekly Totals</h3>
+      <div class="row">
+        <div><b>Paid:</b> <span id="mgrWeeklyPaid">0:00</span></div>
+        <div><b>MA:</b> <span id="mgrWeeklyMA">0:00</span></div>
+        <div><b>Travel (between jobs + to shop):</b> <span id="mgrWeeklyTravel">0:00</span></div>
+      </div>
+      <div class="card">
+        <h3>Totals by Job (This Week)</h3>
+        <table class="table" id="mgrJobTotalsTable">
+          <thead><tr><th>Job / Location</th><th>Total HH:MM</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="mgrJobTotalsEmpty" class="small muted" style="display:none">No jobs with time this week.</div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<datalist id="job-suggestions"></datalist>
+<!-- Load Supabase UMD BEFORE our app script -->
+<script src="https://unpkg.com/@supabase/supabase-js@2.45.1/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
